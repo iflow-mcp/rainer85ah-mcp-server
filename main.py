@@ -1,3 +1,4 @@
+import asyncio
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
@@ -36,7 +37,6 @@ async def lifespan_context(app):
 mcp = FastMCP(
     name="MainAgent",
     instructions="Coordinator for sub-agents.",
-    dependencies=[],
 )
 
 mcp.lifespan_context = lifespan_context
@@ -67,5 +67,17 @@ async def health_check():
 
 
 if __name__ == "__main__":
+    import sys
     import uvicorn
-    uvicorn.run("main:app", host="0.0.0.0", port=8000)
+    # Check if running with stdio argument for MCP stdio protocol
+    if len(sys.argv) > 1 and sys.argv[1] == "--stdio":
+        # Run in stdio mode for MCP
+        asyncio.run(mcp.run_stdio_async())
+    else:
+        # Run as HTTP server (default behavior)
+        uvicorn.run("main:app", host="0.0.0.0", port=8000)
+
+
+def create_app():
+    """Factory function for creating the FastAPI app (for uvx entry point)."""
+    return app

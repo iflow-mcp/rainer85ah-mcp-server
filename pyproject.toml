@@ -3,12 +3,12 @@ requires = ["setuptools"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "mcp-server"
+name = "iflow-mcp_rainer85ah-mcp-server"
 version = "0.1.0"
 description = "MCP Server using FastMCP, and FastAPI."
 authors = [{ name = "Rainer Arencibia", email = "rainer85ah@gmail.com" }]
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.115.12",
     "fastmcp>=2.5.2",
@@ -23,6 +23,9 @@ dependencies = [
     "botocore>=1.38.26",
     "tenacity>=9.1.2",
 ]
+
+[project.scripts]
+iflow-mcp_rainer85ah-mcp-server = "main:main"
 
 [project.optional-dependencies]
 dev = [
